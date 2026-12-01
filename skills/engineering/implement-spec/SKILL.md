@@ -37,8 +37,8 @@ Use the `implementer` agent for implementer subagents and the `merger` agent for
 
 6. If this changes the **frontier** of available tickets, kick off more **implementer subagents** to work on the new tickets. This allows for maximum concurrency.
 
-7. Once all tickets are complete, call the Skill tool with `code-review` on the integration branch. Fix all issues raised by the code review in a single fresh **implementer subagent**.
+7. Once all tickets are complete, call the Skill tool with `code-review` on the integration branch, in its no-ask mode so the run doesn't stall on a question. Fix all issues raised by the code review in a single fresh **implementer subagent**. Don't guess answers to the review's open questions; carry them to step 8.
 
-8. If a draft PR exists, mark it ready for review. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch.
+8. If a draft PR exists, mark it ready for review. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch. List the review's open questions in the final report (and in the PR body, if there is one).
 
 9. Clean up all **implementer subagent** worktrees with `worktree_remove` from the same `opencode` namespace (find them with `worktree_list`).
