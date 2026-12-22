@@ -7,12 +7,12 @@ metadata:
 
 Implement the work described by the user in the spec or tickets.
 
-If the user passes a ticket reference, fetch it from the issue tracker and state its title before starting. If the reference is ambiguous, ask.
+If the user passes a ticket reference, fetch it (and its spec, if any) from the issue tracker and state its title before starting. If the reference is ambiguous, ask.
 
 Call the Skill tool with "tdd" where possible, at pre-agreed seams.
 
 Run typechecking regularly, single test files regularly, and the full test suite once at the end.
 
-Once done, call the Skill tool with "code-review" to review the work. It may ask the user questions with the `question` tool before it reports; if the user asked you to work unattended, run it in its no-ask mode instead.
+Once done, commit your work to the current branch.
 
-Commit your work to the current branch.
+Then call the Skill tool with "code-review" to review all commits made in this session. Commit any fixes on top. The review may ask the user questions with the `question` tool before it reports; if the user asked you to work unattended, run it in its no-ask mode instead.

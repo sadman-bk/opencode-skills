@@ -24,11 +24,11 @@ The whole review, yours and every sub-agent's, is observation. Use the read, gre
 Resolve what is being reviewed, and capture the diff command once:
 
 - **PR number or URL**: `gh pr view` for title, body and base; `gh pr diff` for the diff.
-- **Fixed point** (SHA, branch, tag, `HEAD~5`): `git diff <fixed-point>...HEAD` (three-dot, against the merge-base) and `git log <fixed-point>..HEAD --oneline`.
+- **Fixed point** (SHA, branch, tag, `HEAD~5`): `git diff --merge-base <fixed-point>` (the merge-base against the working tree, so uncommitted work is included) and `git log <fixed-point>..HEAD --oneline`.
 - **File paths**: review those files in full; their callers and tests are in scope too.
-- **Nothing given**: use the merge-base with the default branch (`git rev-parse --abbrev-ref origin/HEAD`, else `main`, else `master`) and state which base you chose. Ask (with the `question` tool, see [Asking the user](#asking-the-user)) only when none resolves.
+- **Nothing given**: treat the default branch (`git rev-parse --abbrev-ref origin/HEAD`, else `main`, else `master`) as the fixed point and state which base you chose. Ask (with the `question` tool, see [Asking the user](#asking-the-user)) only when none resolves.
 
-When the working tree has uncommitted changes, add `git diff HEAD` to the target and say so in the report. `git diff` never shows untracked files, so also run `git status --short` and list every untracked (`??`) file as in scope, to be read in full.
+When the target is a PR and the working tree has uncommitted changes, add `git diff HEAD` to the target and say so in the report. `git diff` never shows untracked files, so also run `git ls-files --others --exclude-standard` and list every untracked file as in scope, to be read in full.
 
 Done when the ref resolves (`git rev-parse`), the diff (or untracked file list) is non-empty, and you hold the exact diff command(s), the untracked file list, the commit list, and `git diff --stat`. A bad ref or empty diff fails here, never inside the sub-agents.
 
@@ -69,15 +69,15 @@ Pick the dispatch shape from `git diff --stat`:
 
 Issue every `subagent` call to the `code-reviewer` agent in the same turn, and tell each one which axis it owns. If `code-reviewer` isn't installed, dispatch to `explore` instead, add the Read-only section to each prompt, and tell the user to run `/setup-skills`. If the `subagent` tool is unavailable or the dispatch fails, run the review inline as in the Small shape, and say so in the report.
 
-Every prompt, whichever agent receives it, includes the diff command(s), the untracked file list, the commit list, the brief, this **finding format**, and the axis-specific part and word budget below:
+Every prompt, whichever agent receives it, includes the diff command(s), the untracked file list, the commit list, the brief, this **finding format**, and the axis-specific part below:
 
 > For each finding: severity (Blocker / Major / Minor / Nit), location (`file:line`), type, confidence (High / Medium / Low), what is wrong and the scenario that triggers it, the impact in user or business terms, and a suggested fix (a snippet when it helps). Ground every finding in the code you read; label anything you could not verify a hypothesis. Group linter-level nits into one line. End with one line on what is done well. If the change is safe on your axis, say so plainly. You cannot ask the user anything: list each requirement, data volume or consumer you needed but lacked as a one-line open question, saying which finding it affects.
 
 Then the axis-specific part:
 
-- **Risk**: the full contents of [RISK.md](RISK.md), pasted in (the sub-agent has no other access to it). For a sliced Risk axis, also the files that slice owns. Budget: under 900 words including the RISK.md report sections (per slice when sliced).
-- **Standards**: the standards files from step 4, plus the full contents of [SMELLS.md](SMELLS.md). Brief: "Report (a) every place the diff violates a documented standard, citing the file and the rule; (b) any baseline smell, named and with the hunk quoted. Documented-standard breaches can be hard violations; baseline smells are always judgement calls. Skip anything tooling enforces." Budget: under 400 words.
-- **Spec**: the spec contents, or the inferred-intent instruction from step 3. Brief: "Report (a) requirements that are missing or partial; (b) behaviour the spec didn't ask for (scope creep or hidden behaviour change); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding." Budget: under 400 words.
+- **Risk**: the full contents of [RISK.md](RISK.md), pasted in (the sub-agent has no other access to it). For a sliced Risk axis, also the files that slice owns.
+- **Standards**: the standards files from step 4, plus the full contents of [SMELLS.md](SMELLS.md). Brief: "Report (a) every place the diff violates a documented standard, citing the file and the rule; (b) any baseline smell, named and with the hunk quoted. Documented-standard breaches can be hard violations; baseline smells are always judgement calls. Skip anything tooling enforces."
+- **Spec**: the spec contents, or the inferred-intent instruction from step 3. Brief: "Report (a) requirements that are missing or partial; (b) behaviour the spec didn't ask for (scope creep or hidden behaviour change); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding."
 
 ### 7. Verify
 

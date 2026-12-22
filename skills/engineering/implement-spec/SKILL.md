@@ -13,7 +13,7 @@ The goal is the entire spec implemented on a single **integration branch**, with
 
 The tickets are not a list of steps. They are a **task graph** with blocking relationships between them. This means there is always a **frontier** of tickets which are ready to be grabbed.
 
-Use the `subagent` tool. Every subagent starts with a fresh context window, runs in the background, and cannot start subagents of its own (OpenCode's default nesting depth is 1).
+Use the `subagent` tool, and delegate all hands-on work to subagents, including debugging. Every subagent runs in the background and cannot start subagents of its own (OpenCode's default nesting depth is 1).
 
 Communication to and from subagents should be sparse. Communicate primarily through **context pointers**: to the spec, tickets, research notes, and previous commits. Don't duplicate information already available via pointers.
 
@@ -39,6 +39,6 @@ Use the `implementer` agent for implementer subagents and the `merger` agent for
 
 7. Once all tickets are complete, call the Skill tool with `code-review` on the integration branch, in its no-ask mode so the run doesn't stall on a question. Fix all issues raised by the code review in a single fresh **implementer subagent**. Don't guess answers to the review's open questions; carry them to step 8.
 
-8. If a draft PR exists, mark it ready for review. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch. List the review's open questions in the final report (and in the PR body, if there is one).
+8. If a draft PR exists, rewrite its body (keeping the closing references and listing the review's open questions), comment the code review's reports on it and mark it ready for review. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch. Either way, list the review's open questions in the final report.
 
 9. Clean up all **implementer subagent** worktrees with `worktree_remove` from the same `opencode` namespace (find them with `worktree_list`).
